@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header', { user }) %>
+  
+  <section class="hero">
+    <div class="container">
+      <h1>The Rohn Wisdom Vault</h1>
+      <p class="hero-subtitle">30 Years of Philosophy. One Powerful Platform.</p>
+      
+      <div class="hero-quote">
+        "<%= dailyQuote.text %>"
+        <br>
+        <span style="font-size: 1.2rem; color: var(--primary-gold);">— Jim Rohn</span>
+      </div>
+      
+      <div class="hero-cta">
+        <a href="/daily" class="btn btn-primary btn-lg">Start Today's Wisdom</a>
+        <a href="/vault" class="btn btn-secondary btn-lg">Explore The Vault</a>
+      </div>
+    </div>
+  </section>
+  
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-number"><%= stats.totalConcepts %></div>
+          <div class="stat-label">Core Concepts</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-number"><%= stats.totalQuotes %>+</div>
+          <div class="stat-label">Powerful Quotes</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-number"><%= stats.totalPlans %></div>
+          <div class="stat-label">Action Plans</div>
+        </div>
+        
+        <% if (user.streak > 0) { %>
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-number"><%= user.streak %></div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+  
+  <section class="container" style="padding: 4rem 0;">
+    <h2 class="text-center mb-3">Your Journey Starts Here</h2>
+    
+    <div class="categories-grid">
+      <a href="/vault/category/discipline" class="category-card">
+        <div class="category-header">
+          <span class="category-icon">🎯</span>
+          <h3 class="category-name">Discipline</h3>
+        </div>
+        <p class="category-description">The bridge between goals and accomplishment</p>
+        <div class="category-quote">"Discipline is the bridge between goals and accomplishment."</div>
+        <span class="concept-count">8 Concepts</span>
+      </a>
+      
+      <a href="/vault/category/success" class="category-card">
+        <div class="category-header">
+          <span class="category-icon">🏆</span>
+          <h3 class="category-name">Success</h3>
+        </div>
+        <p class="category-description">Something you attract by who you become</p>
+        <div class="category-quote">"Success is not to be pursued; it is to be attracted."</div>
+        <span class="concept-count">6 Concepts</span>
+      </a>
+      
+      <a href="/vault/category/goals" class="category-card">
+        <div class="category-header">
+          <span class="category-icon">🎪</span>
+          <h3 class="category-name">Goals</h3>
+        </div>
+        <p class="category-description">What you become is the real value</p>
+        <div class="category-quote">"The major reason for setting a goal is for what it makes of you."</div>
+        <span class="concept-count">5 Concepts</span>
+      </a>
+    </div>
+    
+    <div class="text-center mt-3">
+      <a href="/vault" class="btn btn-primary btn-lg">Explore All Categories →</a>
+    </div>
+  </section>
+  
+  <%- include('partials/footer') %>
+  
+  <script src="/js/app.js"></script>
+</body>
+</html>
